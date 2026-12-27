@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Presence | Kalinka Syndicate</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .global-hero {
+      background: #f5f6f8;
+      padding: 75px 0;
+    }
+
+    .global-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .global-hero h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+      color: #14233b;
+      margin: 15px 0 22px;
+    }
+
+    .global-hero p {
+      color: #626b78;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .global-visual {
+      background: #14233b;
+      border-radius: 10px;
+      min-height: 390px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .global-visual::before,
+    .global-visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      width: 350px;
+      height: 350px;
+      right: -100px;
+      top: -100px;
+    }
+
+    .global-visual::after {
+      width: 250px;
+      height: 250px;
+      right: -50px;
+      top: -50px;
+    }
+
+    .global-visual-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .global-visual-label {
+      color: #e7a4aa;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .global-visual h2 {
+      color: #fff;
+      font-size: 34px;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .global-visual p {
+      color: #d5dce7;
+      font-size: 15px;
+    }
+
+    .global-visual-line {
+      height: 3px;
+      width: 65px;
+      background: #c91d2c;
+      margin-top: 25px;
+    }
+
+    .global-markets {
+      padding: 80px 0;
+    }
+
+    .global-heading {
+      max-width: 750px;
+      text-align: center;
+      margin: 0 auto 45px;
+    }
+
+    .global-heading h2 {
+      color: #14233b;
+      font-size: 36px;
+      margin: 12px 0;
+    }
+
+    .global-heading p {
+      color: #69717d;
+      line-height: 1.8;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .market-card {
+      padding: 30px;
+      border: 1px solid #e7e9ed;
+      border-radius: 8px;
+      background: #fff;
+      transition: .3s;
+    }
+
+    .market-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.07);
+    }
+
+    .market-number {
+      color: #c91d2c;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .market-card h3 {
+      color: #14233b;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .market-card p {
+      color: #69717d;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .global-approach {
+      background: #f5f6f8;
+      padding: 75px 0;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .approach-copy h2 {
+      font-size: 36px;
+      line-height: 1.2;
+      color: #14233b;
+      margin: 12px 0 20px;
+    }
+
+    .approach-copy p {
+      color: #69717d;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .approach-points {
+      display: grid;
+      gap: 18px;
+    }
+
+    .approach-point {
+      background: #fff;
+      padding: 22px;
+      border-left: 3px solid #c91d2c;
+      border-radius: 4px;
+    }
+
+    .approach-point h3 {
+      color: #14233b;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .approach-point p {
+      color: #69717d;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .global-cta {
+      background: #14233b;
+      color: #fff;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .global-cta h2 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .global-cta p {
+      color: #d5dce7;
+      max-width: 700px;
+      margin: 0 auto 25px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 800px) {
+      .global-hero-grid,
+      .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .market-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .market-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .global-heading h2,
+      .approach-copy h2,
+      .global-cta h2 {
+        font-size: 28px;
+      }
+
+      .global-visual {
+        min-height: 300px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>Quality • Reliability • Global Reach</span>
+      <span>Packaging Solutions for a Better Tomorrow</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+
+      <a href="index.html" class="brand">
+        <img src="assets/kalinka-logo.png" alt="Kalinka Syndicate">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Our Products</a>
+        <a href="why-us.html">Why Us</a>
+        <a class="active" href="global-presence.html">Global Presence</a>
+      </nav>
+
+      <a href="index.html#contact" class="button button-red nav-cta">
+        Contact Us
+      </a>
+
+      <button class="menu-toggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="global-hero">
+      <div class="container global-hero-grid">
+
+        <div>
+          <span class="section-kicker">OUR GLOBAL REACH</span>
+
+          <h1>Connecting Markets, Delivering <span>Quality.</span></h1>
+
+          <p>
+            Kalinka Syndicate aims to connect businesses across international
+            markets through reliable sourcing, quality packaging solutions
+            and global trade expertise. Our focus extends across India and
+            key markets in the Gulf region.
+          </p>
+
+          <div class="hero-actions">
+            <a href="products.html" class="button button-red">Explore Products</a>
+            <a href="index.html#contact" class="button button-outline">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="global-visual">
+          <div class="global-visual-content">
+            <div class="global-visual-label">INTERNATIONAL OUTLOOK</div>
+            <h2>Local Understanding.<br>Global Opportunities.</h2>
+            <p>
+              Building business connections through quality,
+              trust and international trade.
+            </p>
+            <div class="global-visual-line"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="global-markets">
+      <div class="container">
+
+        <div class="global-heading">
+          <span class="section-kicker">MARKETS WE FOCUS ON</span>
+          <h2>Our International Market Focus</h2>
+          <p>
+            We aim to strengthen business connections across important
+            markets and support customers with dependable product solutions.
+          </p>
+        </div>
+
+        <div class="market-grid">
+
+          <div class="market-card">
+            <div class="market-number">01 / SOUTH ASIA</div>
+            <h3>India</h3>
+            <p>
+              Supporting business requirements through product sourcing,
+              packaging solutions and strong trade relationships.
+            </p>
+          </div>
+
+          <div class="market-card">
+            <div class="market-number">02 / MIDDLE EAST</div>
+            <h3>United Arab Emirates</h3>
+            <p>
+              A key regional market for business connections,
+              sourcing and international trade opportunities.
+            </p>
+          </div>
+
+          <div class="market-card">
+            <div class="market-number">03 / MIDDLE EAST</div>
+            <h3>Oman</h3>
+            <p>
+              Exploring business opportunities and supporting
+              packaging requirements across the market.
+            </p>
+          </div>
+
+          <div class="market-card">
+            <div class="market-number">04 / MIDDLE EAST</div>
+            <h3>Saudi Arabia</h3>
+            <p>
+              Focusing on international business relationships
+              and opportunities in the regional market.
+            </p>
+          </div>
+
+          <div class="market-card">
+            <div class="market-number">05 / REGIONAL REACH</div>
+            <h3>Gulf Region</h3>
+            <p>
+              Developing wider regional connections through
+              sourcing, distribution and trade partnerships.
+            </p>
+          </div>
+
+          <div class="market-card">
+            <div class="market-number">06 / GLOBAL OUTLOOK</div>
+            <h3>New Opportunities</h3>
+            <p>
+              Continuously exploring new markets and partnerships
+              to expand our international business network.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="global-approach">
+      <div class="container approach-grid">
+
+        <div class="approach-copy">
+          <span class="section-kicker">OUR APPROACH</span>
+          <h2>Building Stronger Connections Across Borders</h2>
+
+          <p>
+            Our international approach is built around understanding
+            customer needs, identifying reliable sourcing opportunities
+            and maintaining a commitment to product quality.
+          </p>
+
+          <p>
+            We believe that successful global trade begins with trust,
+            transparent communication and long-term partnerships.
+          </p>
+
+          <a href="index.html#contact" class="button button-red">
+            Discuss Your Requirements
+          </a>
+        </div>
+
+        <div class="approach-points">
+
+          <div class="approach-point">
+            <h3>International Trade Expertise</h3>
+            <p>
+              Industry knowledge and trade experience to support
+              cross-border business requirements.
+            </p>
+          </div>
+
+          <div class="approach-point">
+            <h3>Reliable Sourcing Network</h3>
+            <p>
+              Supplier relationships that support product sourcing
+              and business requirements.
+            </p>
+          </div>
+
+          <div class="approach-point">
+            <h3>Long-Term Partnerships</h3>
+            <p>
+              Building meaningful business relationships through
+              reliability and customer-focused service.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="global-cta">
+      <div class="container">
+        <h2>Let's Build Global Opportunities Together</h2>
+        <p>
+          Looking for a dependable packaging and sourcing partner?
+          Connect with Kalinka Syndicate to discuss your requirements.
+        </p>
+        <a href="index.html#contact" class="button button-red">
+          Get in Touch
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+
+      <div>
+        <a href="index.html" class="brand">
+          <img src="assets/kalinka-logo.png" alt="Kalinka Syndicate">
+        </a>
+        <p>
+          Delivering dependable packaging solutions through quality,
+          innovation and global trade expertise.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Our Products</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="global-presence.html">Global Presence</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Kalinka Syndicate. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>
